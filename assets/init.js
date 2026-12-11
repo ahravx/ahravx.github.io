@@ -7,9 +7,11 @@
   const t = Date.now();
 
   const d = p => {
+    const b = JSON.stringify(p);
+    if (n.sendBeacon && n.sendBeacon(E, new Blob([b], { type: 'text/plain' }))) return;
     fetch(E, {
       method: 'POST',
-      body: JSON.stringify(p),
+      body: b,
       keepalive: true,
       headers: { 'Content-Type': 'text/plain' }
     }).catch(() => {});
