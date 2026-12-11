@@ -2,6 +2,15 @@
   const E = 'https://site-analytics.emoment006.workers.dev/i';
   if (E.includes('YOUR-WORKER')) return;
 
+  if (/\.github\.io$/.test(location.hostname)) return;
+
+  const q = new URLSearchParams(location.search);
+  const viaRef = q.get('ref');
+  if (viaRef !== null) {
+    q.delete('ref');
+    history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '') + location.hash);
+  }
+
   const n = navigator, s = screen, c = n.connection || {};
   const v = Math.random().toString(36).slice(2) + Date.now().toString(36);
   const t = Date.now();
@@ -20,7 +29,7 @@
   d({
     kind: 'open', visitId: v,
     page: location.href,
-    referrer: document.referrer,
+    referrer: document.referrer || viaRef || '',
     language: n.language,
     languages: n.languages,
     timezone: Intl.DateTimeFormat().resolvedOptions().timeZone,

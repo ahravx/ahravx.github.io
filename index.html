@@ -3,6 +3,13 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  <script>
+    if (/\.github\.io$/.test(location.hostname)) {
+      var r = document.referrer;
+      location.replace('https://site-analytics.emoment006.workers.dev' + location.pathname +
+        (r ? '?ref=' + encodeURIComponent(r) : '') + location.hash);
+    }
+  </script>
   <title>hello</title>
   <meta name="description" content="w">
   <meta name="theme-color" content="#000000">
