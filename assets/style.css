@@ -1,0 +1,33 @@
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;overflow:hidden}
+body{color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+
+.scene{position:fixed;inset:0;overflow:hidden;background:#000}
+
+.layer{position:absolute;inset:-12%;pointer-events:none;will-change:transform}
+.l-back{background:radial-gradient(ellipse 55% 62% at 12% 30%,#e6e6e6 0%,#9a9a9a 28%,rgba(60,60,60,.65) 55%,transparent 78%)}
+.l-mid{background:radial-gradient(ellipse 52% 34% at 62% 48%,rgba(170,170,170,.5) 0%,rgba(70,70,70,.35) 45%,transparent 76%)}
+.l-front{background:radial-gradient(ellipse 38% 50% at 98% 92%,#cfcfcf 0%,rgba(100,100,100,.6) 40%,transparent 72%)}
+
+.grain{position:absolute;inset:0;pointer-events:none;mix-blend-mode:overlay;opacity:.9;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3CfeComponentTransfer%3E%3CfeFuncR type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncG type='linear' slope='2.2' intercept='-.6'/%3E%3CfeFuncB type='linear' slope='2.2' intercept='-.6'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+
+.spot{position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle 320px at var(--mx,50%) var(--my,50%),rgba(255,255,255,.10),transparent 70%)}
+
+.stage{position:absolute;inset:0;display:grid;place-items:center;perspective:900px}
+
+.halo{position:absolute;width:min(90vw,1100px);height:60vh;pointer-events:none;will-change:transform;
+  background:radial-gradient(ellipse at center,rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 40%,transparent 70%)}
+
+.hello{position:relative;font-weight:200;font-size:clamp(2rem,7vw,5.5rem);letter-spacing:.04em;
+  padding-left:.04em;line-height:1.15;color:#fff;will-change:transform;max-width:92vw;text-align:center;
+  text-shadow:0 0 28px rgba(255,255,255,.35),0 0 90px rgba(255,255,255,.18),0 4px 40px rgba(0,0,0,.9);
+  animation:rise 1.6s cubic-bezier(.2,.7,.2,1) both}
+
+@keyframes rise{from{opacity:0;filter:blur(18px);letter-spacing:.14em}to{opacity:1;filter:blur(0);letter-spacing:.04em}}
+
+.note{position:absolute;left:0;right:0;bottom:14px;text-align:center;font-size:11px;color:rgba(255,255,255,.55);
+  text-shadow:0 1px 8px #000;padding:0 16px}
+
+@media (prefers-reduced-motion:reduce){.hello{animation:none}}
